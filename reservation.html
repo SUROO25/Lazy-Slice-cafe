@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reserve a Table — The Lazy Slice Cafe</title>
+<meta name="description" content="Book a table at The Lazy Slice Cafe in under a minute.">
+<link rel="icon" href="images/logo.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="ticket-nav">
+    <a href="index.html" class="brand">
+      <img src="images/logo.png" alt="" class="brand-mark">
+      <span class="brand-text">The Lazy Slice<small>est. 2016 &middot; coffee &amp; pizza</small></span>
+    </a>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><span></span></button>
+    <nav class="site-nav">
+      <a href="index.html">Home</a>
+      <a href="about.html">Story</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="blog.html">Journal</a>
+      <a href="reservation.html">Reserve</a>
+      <a href="contact.html">Contact</a>
+      <a href="login.html" class="nav-cta">Login</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="form-page">
+    <div class="wrap form-shell">
+
+      <div class="ticket-card">
+        <form id="reservation-form" data-validate data-success="#reservation-success">
+          <div class="ticket-head">
+            <p class="eyebrow" style="justify-content:center;">Table for...</p>
+            <h1>Reserve a Slice</h1>
+            <p>We hold tables for 15 minutes past booking time.</p>
+          </div>
+
+          <div class="field">
+            <label for="name">Full name</label>
+            <input type="text" id="name" name="name" placeholder="Your name" required>
+            <p class="field-error">Tell us who's booking.</p>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" placeholder="you@email.com" required>
+              <p class="field-error">Enter a valid email.</p>
+            </div>
+            <div class="field">
+              <label for="phone">Phone</label>
+              <input type="tel" id="phone" name="phone" placeholder="98765 43210" required>
+              <p class="field-error">A phone number helps us reach you.</p>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="date">Date</label>
+              <input type="date" id="date" name="date" required>
+              <p class="field-error">Pick a date.</p>
+            </div>
+            <div class="field">
+              <label for="time">Time</label>
+              <input type="time" id="time" name="time" required>
+              <p class="field-error">Pick a time.</p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Party size</label>
+            <div class="stepper" data-min="1" data-max="12">
+              <button type="button" data-action="decrease" aria-label="Decrease guests">&minus;</button>
+              <output>2</output>
+              <button type="button" data-action="increase" aria-label="Increase guests">+</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Occasion <span class="hint">optional</span></label>
+            <div class="chip-group">
+              <label class="chip"><input type="radio" name="occasion" value="Just a table"> Just a table</label>
+              <label class="chip"><input type="radio" name="occasion" value="Birthday"> Birthday</label>
+              <label class="chip"><input type="radio" name="occasion" value="Date night"> Date night</label>
+              <label class="chip"><input type="radio" name="occasion" value="Live music"> Live music</label>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="notes">Notes <span class="hint">allergies, seating preference, etc.</span></label>
+            <textarea id="notes" name="notes" placeholder="Anything we should know?"></textarea>
+          </div>
+
+          <div class="ticket-perf"></div>
+
+          <button type="submit" class="btn btn-primary btn-block">Book table</button>
+        </form>
+
+        <div id="reservation-success" class="success-panel">
+          <span class="stamp">Confirmed</span>
+          <h2 style="font-size:1.6rem;">See you soon</h2>
+          <p>Your table is booked. We've sent the details to your email &mdash; look out for a confirmation text closer to the time.</p>
+          <a href="index.html" class="btn btn-ghost" style="margin-top:14px;">Back to home</a>
+        </div>
+      </div>
+
+      <p class="form-foot-note">Booking for a group of 12 or more? <a href="contact.html">Contact us directly</a> instead.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <div class="footer-brand">The Lazy Slice<small>coffee &middot; pizza &middot; live music</small></div>
+        <p style="margin-top:14px;">123 Peace Street, 1st Floor<br>Coimbatore, Tamil Nadu &ndash; 641001</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Instagram">IG</a>
+          <a href="#" aria-label="Facebook">FB</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="about.html">Our story</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="blog.html">Journal</a></li>
+          <li><a href="reservation.html">Reservations</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Hours</h3>
+        <p><strong style="color:var(--mustard);">Mon &ndash; Fri</strong><br>9 AM &ndash; 9 PM</p>
+        <p><strong style="color:var(--mustard);">Sat &ndash; Sun</strong><br>10 AM &ndash; 10 PM</p>
+      </div>
+      <div class="footer-col">
+        <h3>Stay in the loop</h3>
+        <p>Specials, new roasts, and who's playing this weekend.</p>
+        <form class="subscribe-row" data-validate>
+          <input type="email" placeholder="you@email.com" aria-label="Email address" required>
+          <button type="submit">Join</button>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 The Lazy Slice Cafe. All rights reserved.</p>
+      <div><a href="#">Terms</a><a href="#">Privacy</a></div>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
