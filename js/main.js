@@ -45,7 +45,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   /* ---------- generic front-end validation for ticket forms ---------- */
   document.querySelectorAll('form[data-validate]').forEach(form => {
-    const successPanel = document.querySelector(form.dataset.success || '');
+    const successPanel = form.dataset.success ? document.querySelector(form.dataset.success) : null;
 
     form.addEventListener('submit', (event) => {
       event.preventDefault();
@@ -59,7 +59,13 @@ document.addEventListener('DOMContentLoaded', () => {
         const mismatch = input.dataset.match && form.querySelector(input.dataset.match) &&
           input.value !== form.querySelector(input.dataset.match).value;
 
-        if (isEmpty || isBadEmail || mismatch) {
+        const digits = input.value.replace(/\D/g, '');
+        const isBadPhone = input.type === 'tel' && (!/^\+?[\d\s()-]+$/.test(input.value) || digits.length < 10 || digits.length > 15);
+        const now = new Date();
+        const today = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+        const isPastDate = input.type === 'date' && input.value && input.value < today;
+
+        if (isEmpty || isBadEmail || mismatch || isBadPhone || isPastDate) {
           field.classList.add('has-error');
           valid = false;
         } else {

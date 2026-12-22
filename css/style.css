@@ -710,3 +710,15 @@ section { padding: 72px 0; }
 @media (max-width: 560px) {
   .footer-grid { grid-template-columns: 1fr; }
 }
+
+/* phone layout fixes */
+.field, .field-row > * { min-width: 0; }
+.field input, .field select, .field textarea { max-width: 100%; }
+@media (max-width: 520px) {
+  .field-row { grid-template-columns: minmax(0, 1fr); }
+  .ticket-row { flex-wrap: wrap; }
+  .ticket-row .name { white-space: normal; }
+  .ticket-list { grid-template-columns: minmax(0, 1fr); }
+}
+.chip { position: relative; }
+.chip input { width: 1px; height: 1px; padding: 0; border: 0; }
